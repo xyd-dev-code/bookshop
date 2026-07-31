@@ -1,0 +1,46 @@
+node_modules/
+.nuxt/
+.output/
+.env
+.env.local
+.env.*.local
+
+# Java
+target/
+*.class
+*.jar
+*.war
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.ipr
+*.iws
+
+# Frontend build
+bookshop-web/.nuxt/
+bookshop-web/.output/
+bookshop-web/dist/
+bookshop-web/node_modules/
+
+# H2 test data (generated at runtime)
+*.db
+*.mv.db
+*.trace.db
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd

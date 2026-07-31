@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: bookshop
+  profiles:
+    active: dev
+  main:
+    banner-mode: console
+  # Jackson / 时间格式
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain,text/css,application/javascript
+
+# 公共自定义配置(每个属性组都在 bookshop.* 命名空间下,阶段 2 起按模块追加)
+bookshop:
+  jwt:
+    secret: ${JWT_SECRET:please-change-me-to-a-32-char-random-string!!}
+    access-ttl-sec: ${JWT_ACCESS_TTL_SEC:7200}
+    refresh-ttl-sec: ${JWT_REFRESH_TTL_SEC:604800}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+
+# Springdoc / Knife4j
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  default-flat-param-object: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    enable-version: false
+
+# 关闭 Spring Boot 自带的 /actuator/health 不对外暴露细节
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

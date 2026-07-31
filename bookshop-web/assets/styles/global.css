@@ -1,0 +1,17 @@
+/* 全局基础样式 — 阶段 1 占位,阶段 2 起加设计 token */
+
+html,
+body,
+#__nuxt {
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+  color: #303133;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bookshop.module.community.mapper.ReviewMapper">
+
+    <select id="pageByBook" resultType="com.bookshop.module.community.entity.Review">
+        SELECT * FROM t_review WHERE deleted = 0 AND book_id = #{bookId}
+        ORDER BY id DESC
+    </select>
+
+    <select id="latest" resultType="com.bookshop.module.community.entity.Review">
+        SELECT * FROM t_review WHERE deleted = 0
+        ORDER BY id DESC LIMIT #{limit}
+    </select>
+</mapper>

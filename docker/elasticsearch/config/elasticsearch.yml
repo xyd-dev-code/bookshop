@@ -1,0 +1,16 @@
+cluster.name: bookshop-es
+network.host: 0.0.0.0
+http.port: 9200
+
+# 关闭安全特性,仅用于课程设计本地环境
+xpack.security.enabled: false
+xpack.security.enrollment.enabled: false
+xpack.security.http.ssl.enabled: false
+xpack.security.transport.ssl.enabled: false
+
+# 单节点
+discovery.type: single-node
+
+# 后续阶段挂载 IK 分词器时,把 plugins 目录映射到容器里
+# pluginspath:
+# 这部分在 stage 3 时再加
